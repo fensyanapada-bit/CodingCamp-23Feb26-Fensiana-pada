@@ -1,57 +1,109 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio -fensiana pada</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <title>Portfolio Fensiana Pada</title>
 
-  <nav>
-    <h2>fensiana pada</h2>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    }
+  </script>
+</head>
+
+<body class="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-white transition duration-300">
+
+  <!-- NAVBAR -->
+  <nav class="bg-white dark:bg-gray-800 shadow-md fixed w-full z-50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold text-blue-600">Fensiana Pada</h1>
+
+      <ul class="hidden md:flex gap-6 font-medium">
+        <li><a href="#about" class="hover:text-blue-500">Tentang</a></li>
+        <li><a href="#skills" class="hover:text-blue-500">Skill</a></li>
+        <li><a href="#projects" class="hover:text-blue-500">Project</a></li>
+        <li><a href="#contact" class="hover:text-blue-500">Kontak</a></li>
+      </ul>
+
+      <div class="flex items-center gap-4">
+        <button onclick="toggleDark()" class="text-xl">🌙</button>
+        <button class="md:hidden text-2xl" onclick="toggleMenu()">☰</button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden px-6 pb-4">
+      <a href="#about" class="block py-2">Tentang</a>
+      <a href="#skills" class="block py-2">Skill</a>
+      <a href="#projects" class="block py-2">Project</a>
+      <a href="#contact" class="block py-2">Kontak</a>
+    </div>
   </nav>
 
-  <header>
-    <h1>Hello, I'm fensiana pada</h1>
-    <p>Aspiring Frontend Developer</p>
-  </header>
-
-  <section id="about">
-    <h2>About Me</h2>
-    <p>Saya sedang belajar menjadi frontend developer dan membangun website yang clean dan responsif.</p>
+  <!-- HERO -->
+  <section class="min-h-screen flex flex-col justify-center items-center text-center bg-gradient-to-r from-blue-500 to-emerald-400 text-white pt-24 px-6">
+    <img src="https://via.placeholder.com/150" class="rounded-full w-40 mb-6 border-4 border-white">
+    <h2 class="text-4xl font-bold mb-3">Halo, Saya Fensiana Pada👋</h2>
+    <p class="text-lg">Future Web Developer | Coding Camp 2026</p>
   </section>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <ul class="card">
-      <li>HTML</li>
-      <li>CSS</li>
-    </ul>
+  <!-- ABOUT -->
+  <section id="about" class="opacity-0 translate-y-10 transition duration-700 py-20 px-6 max-w-4xl mx-auto text-center">
+    <h2 class="text-3xl font-bold mb-6">Tentang Saya</h2>
+    <p>Saya sedang belajar pengembangan web dan fokus menjadi Frontend & Backend Developer profesional.</p>
   </section>
 
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="card">
-      <h3>Portfolio Website</h3>
-      <p>Website sederhana menggunakan HTML dan CSS.</p>
+  <!-- SKILLS -->
+  <section id="skills" class="opacity-0 translate-y-10 transition duration-700 py-20 bg-gray-100 dark:bg-gray-800">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-10">Skill</h2>
+      <p class="text-center">HTML • CSS • JavaScript</p>
+    </div>
+  </section>
+  <!-- PROJECT -->
+<section id="projects" class="opacity-0 translate-y-10 transition duration-700 py-20 px-6 max-w-5xl mx-auto">
+  <h2 class="text-3xl font-bold text-center mb-10">Project</h2>
+
+  <div class="grid md:grid-cols-2 gap-8">
+
+    <div class="bg-white dark:bg-gray-700 p-6 rounded-xl shadow-lg hover:scale-105 transition">
+      <h3 class="text-xl font-bold mb-3">Portfolio Website</h3>
+      <p>Website responsif menggunakan Tailwind CSS dan JavaScript.</p>
+    </div>
+
+    <div class="bg-white dark:bg-gray-700 p-6 rounded-xl shadow-lg hover:scale-105 transition">
+      <h3 class="text-xl font-bold mb-3">Mini Coding Project</h3>
+      <p>Project latihan untuk meningkatkan skill frontend development.</p>
+    </div>
+
+  </div>
+</section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="opacity-0 translate-y-10 transition duration-700 py-20 bg-gray-100 dark:bg-gray-800">
+    <div class="max-w-xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-8">Kontak Saya</h2>
+
+      <form onsubmit="submitForm(event)" class="flex flex-col gap-4">
+        <input type="text" placeholder="Fensiana Pada" required class="p-3 rounded border dark:bg-gray-700">
+        <input type="email" placeholder="fensyanapada@gmail.com" required class="p-3 rounded border dark:bg-gray-700">
+        <textarea placeholder="Halo! Saya Fensiana Pada, peserta Coding Camp 2026 yang sedang belajar menjadi Web Developer.
+Saya percaya bahwa konsistensi dan kemauan belajar adalah kunci untuk berkembang di dunia digital." required rows="4" class="p-3 rounded border dark:bg-gray-700"></textarea>
+        <button type="submit" class="bg-blue-500 text-white py-3 rounded hover:bg-blue-600 transition">
+          Kirim
+        </button>
+      </form>
     </div>
   </section>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Email: fensyanapada@gmail.com</p>
-  </section>
-
-  <footer>
-    <p>© 2026 fensiana pada</p>
+  <footer class="bg-gray-800 text-white text-center py-6">
+    <p>© 2026 Fensiana Pada | Coding Camp</p>
   </footer>
+
+  <!-- PANGGIL FILE JS -->
+  <script src="script.js"></script>
 
 </body>
 </html>
